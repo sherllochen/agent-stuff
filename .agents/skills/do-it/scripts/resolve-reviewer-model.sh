@@ -29,7 +29,7 @@ is_valid() {
   case "$harness" in
     copilot) [[ "$value" =~ ^[A-Za-z0-9][A-Za-z0-9._:-]*$ ]] ;;
     claude) [[ "$value" =~ ^(opus|sonnet|haiku|fable)$ ]] ;;
-    antigravity) [[ "$value" =~ ^(inherit|flash|pro)$ ]] ;;
+    antigravity) [[ "$value" =~ ^(inherit|flash_lite|flash|pro)$ ]] ;;
   esac
 }
 

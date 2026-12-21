@@ -31,6 +31,14 @@ expect "gpt-5.3-codex${tab}default" "$(resolve copilot)"
 expect "opus${tab}default" "$(resolve claude)"
 expect "pro${tab}default" "$(resolve antigravity)"
 
+# Every Antigravity invoke_subagent tier is accepted
+expect "flash_lite${tab}env:DO_IT_REVIEWER_MODEL_ANTIGRAVITY" \
+  "$(resolve antigravity DO_IT_REVIEWER_MODEL_ANTIGRAVITY=flash_lite)"
+
+# Antigravity UI model names are not tiers and fall back with a warning
+expect "pro${tab}default" "$(resolve antigravity DO_IT_REVIEWER_MODEL_ANTIGRAVITY=gemini-4-argon-medium)"
+grep -qF 'do-it: ignoring env:DO_IT_REVIEWER_MODEL_ANTIGRAVITY' "$sandbox/stderr"
+
 # Per-harness env wins over generic env
 expect "sonnet${tab}env:DO_IT_REVIEWER_MODEL_CLAUDE" \
   "$(resolve claude DO_IT_REVIEWER_MODEL_CLAUDE=sonnet DO_IT_REVIEWER_MODEL=haiku)"
