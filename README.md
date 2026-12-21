@@ -161,7 +161,7 @@ Reviewer model, configured per harness. Set it in [`do-it.config`](do-it.config)
 | --- | --- | --- | --- |
 | Copilot | `DO_IT_REVIEWER_MODEL_COPILOT` | any model ID | `gpt-5.3-codex` |
 | Claude Code | `DO_IT_REVIEWER_MODEL_CLAUDE` | `opus`, `sonnet`, `haiku`, `fable` | `opus` |
-| Antigravity | `DO_IT_REVIEWER_MODEL_ANTIGRAVITY` | `inherit`, `flash`, `pro` | `pro` |
+| Antigravity | `DO_IT_REVIEWER_MODEL_ANTIGRAVITY` | `inherit`, `flash_lite`, `flash`, `pro` | `pro` |
 
 `DO_IT_REVIEWER_MODEL` is a generic fallback, used only when its value is valid for the current harness. Only Copilot can review with a different vendor's model.
 
