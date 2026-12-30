@@ -1,0 +1,12 @@
+{
+  "name": "yarn-security-patching-tools",
+  "private": true,
+  "type": "module",
+  "packageManager": "yarn@4.16.0",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "semver": "7.8.5"
+  }
+}

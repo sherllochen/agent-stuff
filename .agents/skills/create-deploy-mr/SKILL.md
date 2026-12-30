@@ -21,14 +21,14 @@ Only the following services and environments are allowed. Reject anything else i
     - Fields to update: `deployer.version`, `deployer.gitlab.VERSION`
     - Branch: `<first-name>/deploy-<service>-<version-with-hyphens>-sit-m`
     - Commit / MR title / MR description: `Deploy <service> <version> to SIT-M`
-    - CHG number: not required
+    - CHG/INC number: not required
   - `prod` (accept `prod`, `PROD` and normalize to `prod`)
     - Repo: `/Users/junjiechen/dev/gcp-engagement`
     - File: `prac-engagement/serv-consumer-online/<service>/environments/prod-prod.yaml`
     - Fields to update: `deployer.version`, `deployer.gitlab.VERSION`, `deployer.gitlab.CHANGE_NUMBER`
     - Branch: `<first-name>/deploy-<service>-<version-with-hyphens>`
     - Commit / MR title / MR description: `<CHG> Deploy <service> <version> to PROD`
-    - CHG number: required
+    - CHG/INC number: required
 
 One invocation may target `sit-m`, `prod`, or both.
 
@@ -40,7 +40,7 @@ Require these inputs every time (never assume a default service):
 - **Service**: must be `ebanking-payments-bff` or `ebanking-data-api`.
 - **Version**: prepend `v` if omitted (e.g. `2.3.18` -> `v2.3.18`); must match `^v\d+\.\d+\.\d+$`.
 - **Environment(s)**: `sit-m`, `prod`, or both.
-- **CHG number** (only when `prod` is included): uppercase (e.g. `chg0179099` -> `CHG0179099`); must match `^CHG\d+$`.
+- **CHG/INC number** (only when `prod` is included): uppercase (e.g. `chg0179099` -> `CHG0179099`, `inc0825356` -> `INC0825356`); must match `^(CHG|INC)\d+$`.
 
 If any required input is missing, ask the user for it before running any git commands. If an input is invalid (unsupported service, unsupported environment, malformed version or CHG), stop and report the error.
 

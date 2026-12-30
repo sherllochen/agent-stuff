@@ -1,0 +1,3 @@
+interface:
+  display_name: "Cursor Ollama Bridge"
+  short_description: "Connect Cursor IDE to local Ollama models"
